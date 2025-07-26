@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Job Listings - Job Portal{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h2>Job Listings</h2>
+
+  <!-- Filter/Search Form -->
+  <form method="GET" action="{{ url_for('jobs') }}" class="form-inline mb-4">
+    <input type="text" name="location" class="form-control mr-2 mb-2" placeholder="Location" value="{{ request.args.get('location', '') }}">
+    <input type="text" name="role" class="form-control mr-2 mb-2" placeholder="Role/Category" value="{{ request.args.get('role', '') }}">
+    <input type="text" name="company" class="form-control mr-2 mb-2" placeholder="Company" value="{{ request.args.get('company', '') }}">
+    <button type="submit" class="btn btn-primary mb-2">Search</button>
+    <a href="{{ url_for('jobs') }}" class="btn btn-secondary mb-2 ml-2">Reset</a>
+  </form>
+
+  <!-- Jobs Display -->
+  <div class="row">
+    {% for job in jobs %}
+    <div class="col-md-6">
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title font-weight-bold">{{ job.job_name }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ job.role }} | {{ job.company }}</h6>
+          <p>
+            <strong>Package:</strong> {{ job.package }}<br>
+            <strong>Location:</strong> {{ job.location or 'Not specified' }}
+          </p>
+          <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-outline-primary btn-sm">View Details</a>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <p class="col-12">No jobs found matching your filters.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

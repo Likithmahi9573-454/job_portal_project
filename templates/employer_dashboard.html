@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Employer Dashboard{% endblock %}
+{% block content %}
+<h2>Employer Dashboard</h2>
+<a href="{{ url_for('create_job') }}" class="btn btn-success mb-3">Post New Job</a>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Job Title</th>
+      <th>Role</th>
+      <th>Company</th>
+      <th>Applicants</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for job in jobs %}
+      <tr>
+        <td>{{ job.job_name }}</td>
+        <td>{{ job.role }}</td>
+        <td>{{ job.company }}</td>
+        <td>
+          {% if job.applications %}
+            <ul class="mb-0">
+              {% for app in job.applications %}
+                <li>{{ app.applicant.username }} ({{ app.applicant.email }})</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <span class="text-muted">No Applicants</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="text-center">No jobs posted yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

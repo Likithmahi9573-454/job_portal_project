@@ -1,0 +1,72 @@
+body {
+    background-color: #f2f6fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #232323;
+}
+
+h2, h4 {
+    color: #2832c2;
+    font-weight: 700;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #222b68 0%, #4269ee 100%);
+    box-shadow: 0 2px 18px rgba(32,55,180,0.13);
+}
+
+.navbar-brand span {
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.navbar-brand img {
+    border-radius: 8px;
+    margin-right: 10px;
+    background: #ffffff;
+}
+
+.btn-primary, .btn-success {
+    box-shadow: 0 2px 10px rgba(60,110,253,0.11);
+    transition: 0.12s;
+}
+
+.btn-primary:hover, .btn-success:hover {
+    filter: brightness(0.94);
+}
+
+.card {
+    box-shadow: 0 8px 24px rgba(40,50,194,0.07);
+    border: 1px solid #e6e9f0;
+    border-radius: 12px;
+    transition: transform 0.12s cubic-bezier(.2,1,.22,1), box-shadow 0.1s;
+}
+.card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 14px 38px rgba(40,50,194,0.11);
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #d9dbe1;
+}
+
+.alert {
+    margin-top: 16px;
+    border-radius: 8px;
+}
+
+.jumbotron {
+    background: #e9ebff;
+    border-radius: 16px;
+    box-shadow: 0 6px 30px rgba(32,55,180,0.10);
+    padding: 2.5rem 1rem;
+}
+
+.table th, .table td {
+    vertical-align: middle;
+    background: #fff;
+}
+
+.badge-info {
+    background: #4269ee;
+}

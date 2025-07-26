@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ job.job_name }} - Job Details{% endblock %}
+{% block content %}
+<div class="container">
+  <h2>{{ job.job_name }}</h2>
+  <div class="mb-3">
+    <span class="badge badge-info">{{ job.role }}</span>
+    <span class="ml-2 badge badge-secondary">{{ job.company }}</span>
+  </div>
+  <ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Package:</strong> {{ job.package or "Not specified" }}</li>
+    <li class="list-group-item"><strong>Location:</strong> {{ job.location or "Not specified" }}</li>
+    <li class="list-group-item"><strong>Posted:</strong> {{ job.posted_at.strftime("%d-%b-%Y") }}</li>
+    <li class="list-group-item"><strong>Description:</strong><br>{{ job.description }}</li>
+    <li class="list-group-item"><strong>Skills:</strong><br>{{ job.skills or "Not specified" }}</li>
+    <li class="list-group-item"><strong>Responsibilities:</strong><br>{{ job.responsibilities or "Not specified" }}</li>
+    <li class="list-group-item"><strong>Experience:</strong> {{ job.experience or "Not specified" }}</li>
+  </ul>
+  {% if already_applied %}
+    <div class="alert alert-info">You have already applied for this job.</div>
+  {% elif current_user.role == 'seeker' %}
+    <form method="POST" class="mt-3">
+      {{ form.hidden_tag() }}
+      <button type="submit" class="btn btn-success btn-lg">Apply for this Job</button>
+    </form>
+  {% endif %}
+  <a href="{{ url_for('jobs') }}" class="btn btn-link mt-4">Back to Job Listings</a>
+</div>
+{% endblock %}

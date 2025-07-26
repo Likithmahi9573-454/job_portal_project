@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Job Seeker Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ current_user.username }}!</h2>
+<p class="mb-4">Browse and apply for the latest jobs.</p>
+<div class="row">
+  {% for job in jobs %}
+    <div class="col-md-6">
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ job.job_name }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ job.role }} | {{ job.company }}</h6>
+          <p><strong>Package:</strong> {{ job.package }}<br>
+             <strong>Location:</strong> {{ job.location or "Not specified" }}</p>
+          {% if job.id in applied_job_ids %}
+            <span class="badge badge-info">Applied</span>
+          {% else %}
+            <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-outline-primary btn-sm">Apply</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <p class="col-12">No jobs currently available.</p>
+  {% endfor %}
+</div>
+{% endblock %}
